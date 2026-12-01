@@ -19,6 +19,24 @@ if [ "$#" -eq 0 ] || [ "$1" = "odoo" ] || [ "${1#-}" != "$1" ]; then
 
     wait_for_postgres
 
+    if [ -n "${ODOO_ADMIN_PASSWORD:-}" ]; then
+        export ODOO_RC
+        ODOO_RC=$(python - <<'PY'
+import configparser
+import os
+import tempfile
+
+config = configparser.RawConfigParser()
+with open(os.environ.get("ODOO_RC") or "/etc/odoo/odoo.conf") as source:
+    config.read_file(source)
+config.set("options", "admin_passwd", os.environ["ODOO_ADMIN_PASSWORD"])
+with tempfile.NamedTemporaryFile(mode="w", prefix="odoo-", suffix=".conf", delete=False) as target:
+    config.write(target)
+    print(target.name)
+PY
+        )
+    fi
+
     set -- python /opt/odoo/odoo-bin \
         -c "${ODOO_RC:-/etc/odoo/odoo.conf}" \
         --db_host="${DB_HOST:-db}" \
