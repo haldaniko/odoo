@@ -4,6 +4,9 @@
 и в проектных ветках `odoo-iot` и `odoo-plameli`, а не Odoo 19.0.
 Дополнительные кнопки лицензии и проекта и их изображения удалены.
 Docker-сборка и необязательный модуль AI Contact Import сохранены.
+Образ использует Debian 12 Bookworm и Python 3.10; клиент PostgreSQL
+устанавливается из репозиториев Bookworm. Настройки OpenRouter из `.env`
+передаются контейнеру через Docker Compose.
 
 ## Docker на Linux-сервере
 

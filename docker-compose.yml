@@ -26,6 +26,8 @@ services:
       DB_PORT: 5432
       DB_USER: odoo
       DB_PASSWORD: odoo
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-google/gemini-2.5-flash-lite}
       ODOO_RC: /etc/odoo/odoo.conf
     ports:
       - "8069:8069"

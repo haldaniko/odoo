@@ -1,11 +1,13 @@
-FROM python:3.10-slim-bullseye
+FROM python:3.10-slim-bookworm
 
 ENV PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     ODOO_RC=/etc/odoo/odoo.conf
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
+# Discard indexes inherited from the base image and fail on incomplete updates.
+RUN rm -rf /var/lib/apt/lists/* \
+    && apt-get -o Acquire::Retries=3 -o APT::Update::Error-Mode=any update \
+    && apt-get -o Acquire::Retries=3 install -y --no-install-recommends \
         build-essential \
         ca-certificates \
         curl \
@@ -27,7 +29,7 @@ RUN apt-get update \
         libpq-dev \
         libsasl2-dev \
         libssl-dev \
-        libtiff5-dev \
+        libtiff-dev \
         libwebp-dev \
         libxcb1-dev \
         libxml2-dev \
